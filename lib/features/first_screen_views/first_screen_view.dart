@@ -16,13 +16,13 @@ class FirstScreenView extends StatefulWidget {
 class _FirstScreenViewState extends State<FirstScreenView> {
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
+    // الانتقال لصفحة الترحيب بعد 3 ثوانٍ
     Future.delayed(
       const Duration(seconds: 3),
       () => CustomNavigator.goTo(
         context,
-        WelcomeScreenView(),
+        const WelcomeScreenView(),
         type: NavigationType.pushReplacement,
       ),
     );
@@ -30,21 +30,26 @@ class _FirstScreenViewState extends State<FirstScreenView> {
 
   @override
   Widget build(BuildContext context) {
-    // TODO: implement build
     return Scaffold(
       backgroundColor: AppColors.yellowBase,
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          CustomSvgWrapper(
-            svgPath: AppAssets.logo1,
-            height: 178.9466094970703.h,
-            width: 202.w,
-          ),
-          SizedBox(height: 20.h),
-          CustomSvgWrapper(svgPath: AppAssets.name, height: 52.h, width: 197.w),
-        ],
+      body: Center(
+        // استخدام Center لضمان التوسيط الدقيق
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            CustomSvgWrapper(
+              svgPath: AppAssets.logo1,
+              height: 178.h,
+              width: 202.w,
+            ),
+            SizedBox(height: 20.h),
+            CustomSvgWrapper(
+              svgPath: AppAssets.name,
+              height: 52.h,
+              width: 197.w,
+            ),
+          ],
+        ),
       ),
     );
   }
